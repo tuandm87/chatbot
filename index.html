@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chatbot Lumi - Trò chuyện & Chơi game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="chat-container">
+        <div class="chat-header">
+            <div class="avatar">🐱</div>
+            <div class="header-info">
+                <h1>Chatbot Lumi</h1>
+                <span class="status">● Đang hoạt động</span>
+            </div>
+            <button id="restart-btn" title="Bắt đầu lại">↻</button>
+        </div>
+        
+        <div class="chat-box" id="chat-box"></div>
+        
+        <div class="quick-replies" id="quick-replies"></div>
+
+        <form class="chat-input-area" id="chat-form">
+            <input type="text" id="user-input" placeholder="Nhập câu trả lời của bạn..." autocomplete="off" required>
+            <button type="submit">Gửi</button>
+        </form>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
