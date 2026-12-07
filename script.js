@@ -100,7 +100,7 @@ function initChat() {
     };
     setQuickReplies([]);
     addMessage("Xin chào! Mình là Chatbot Lumi để giao tiếp và chơi trò chơi!");
-    addMessage("Bạn tên là gì? - Mình tên là...");
+    addMessage("Bạn tên là gì?");
 }
 
 function handleUserMessage(rawText) {
@@ -118,9 +118,9 @@ function handleUserMessage(rawText) {
             if (isDigits(lower)) {
                 state.so_lan_ten++;
                 if (state.so_lan_ten === 1) {
-                    addMessage("Bạn không được nhập tên linh tinh đâu nha, Lumi sẽ giận đó!\nLần này nhập đúng lại nha! - Tên mình là...");
+                    addMessage("Bạn không được nhập tên linh tinh đâu nha, Lumi sẽ giận đó!\nLần này nhập đúng lại nha! ");
                 } else {
-                    addMessage("Lumi giận thiệt rùi á nha!\nPhải nhập cho chuẩn nè, hông là Lumi dỗi á! - Tên mình là...");
+                    addMessage("Lumi giận thiệt rùi á nha!\nPhải nhập cho chuẩn nè, hông là Lumi dỗi á! ");
                 }
                 return;
             }
@@ -138,7 +138,7 @@ function handleUserMessage(rawText) {
             }
 
             state.step = "NHAP_TUOI";
-            addMessage("Bạn bao nhiêu tuổi? Bạn nhập tuổi bằng số cho Lumi nha! - Năm nay tuổi của mình là...");
+            addMessage("Bạn bao nhiêu tuổi? Bạn nhập tuổi bằng số cho Lumi nha!");
             break;
 
         case "NHAP_TUOI":
@@ -186,7 +186,7 @@ function handleUserMessage(rawText) {
             const cd = parseInt(text, 10);
             if (cd === 1) {
                 state.step = "MON_AN";
-                addMessage("Bạn thích ăn món gì? - Mình thích ăn món...");
+                addMessage("Bạn thích ăn món gì?");
             } else if (cd === 2) {
                 state.step = "DOAN_SO";
                 state.game_dap_an = Math.floor(Math.random() * 90) + 10;
@@ -202,7 +202,7 @@ function handleUserMessage(rawText) {
                 ]);
             } else if (cd === 4) {
                 state.step = "TAM_SU";
-                addMessage("Hôm nay bạn cảm thấy thế nào? - Mình cảm thấy...");
+                addMessage("Hôm nay bạn cảm thấy thế nào? ");
                 setQuickReplies([
                     { label: "Vui", value: "vui" },
                     { label: "Buồn", value: "buồn" },
@@ -279,7 +279,7 @@ function handleUserMessage(rawText) {
                 return;
             }
             state.step = "THU_CUNG_TEN";
-            addMessage("Nếu được nuôi 1 chú chó hoặc mèo, bạn sẽ đặt tên là gì? Lumi sẽ đặt là Mimi đó nha! - Mình sẽ đặt tên bé là...");
+            addMessage("Nếu được nuôi 1 chú chó hoặc mèo, bạn sẽ đặt tên là gì? Lumi sẽ đặt là Mimi đó nha!");
             break;
 
         case "THU_CUNG_TEN":
@@ -321,7 +321,7 @@ function handleUserMessage(rawText) {
         case "TAM_SU_VUI_HOI":
             if (DATA.dong_y.includes(lower)) {
                 state.step = "TAM_SU_VUI_KE";
-                addMessage("Câu chuyện của bạn là gì vậy? - Câu chuyện của mình là:");
+                addMessage("Câu chuyện của bạn là gì vậy?");
             } else if (DATA.tu_choi.includes(lower)) {
                 addMessage("Dù không kể thì Lumi cũng thấy vui theo bạn mà, không kể cũng không sao nha!");
                 showMenu();
@@ -339,7 +339,7 @@ function handleUserMessage(rawText) {
         case "TAM_SU_BUON_HOI":
             if (DATA.dong_y.includes(lower)) {
                 state.step = "TAM_SU_BUON_KE";
-                addMessage("Câu chuyện của bạn là gì vậy? - Câu chuyện của mình là:");
+                addMessage("Câu chuyện của bạn là gì vậy?");
             } else if (DATA.tu_choi.includes(lower)) {
                 addMessage("Bạn không muốn kể cho mình chuyện buồn của bạn cũng không sao đâu, mình hiểu mà.");
                 showMenu();
